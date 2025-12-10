@@ -1,0 +1,229 @@
+/* Custom Properties */
+:root {
+    --primary-green: #2ecc71;
+    --dark-green: #27ae60;
+    --bg-light: #fafd32;
+    --text-dark: #2c3e50;
+    --accent-yellow: #f1c40f;
+    --white: #ffffff;
+}
+
+/* Base Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden; 
+    margin: 0;
+    padding: 0;
+    position: relative; 
+    min-height: 100vh; 
+}
+
+/* Background dengan Gambar dan Gradasi Overlay */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://images.unsplash.com/photo-1533038590840-ebc6867053f8?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center fixed;
+    background-size: cover;
+    z-index: -2;
+}
+
+/* Gradasi Overlay */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(39, 174, 96, 0.7), rgba(46, 204, 113, 0.5));
+    z-index: -1;
+}
+
+/* Particles.js Container */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+/* Konten Utama di atas semua layer background */
+.container-fluid {
+    position: relative;
+    z-index: 1;
+    color: var(--white);
+}
+.container-fluid h1 {
+    color: var(--white) !important;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+.shadow-text {
+     text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+header p.lead {
+    color: var(--white) !important; 
+}
+
+
+/* Card Styling */
+.card {
+    border-radius: 20px;
+    border: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: rgba(247, 243, 243, 0.85);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 35px rgba(46, 204, 113, 0.2);
+}
+
+/* Inputs & Buttons */
+.form-control {
+    border-radius: 12px;
+    border: 2px solid #e9ecef;
+    padding: 12px;
+    transition: all 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.form-control:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.25rem rgba(46, 204, 113, 0.15);
+}
+
+.btn-green {
+    background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+    border: none;
+    padding: 14px;
+    font-weight: 600;
+    border-radius: 12px;
+    color: var(--white);
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-green:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 15px rgba(39, 174, 96, 0.4);
+    color: var(--white);
+}
+
+/* Result Visualization */
+#totalOutput {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--dark-green);
+}
+
+/* Solution Box */
+#solusiArea {
+    border-left: 5px solid var(--accent-yellow);
+    background-color: rgba(231, 73, 0, 0.9) !important;
+    border-radius: 10px;
+    padding: 10px;
+    color: var(--text-dark);
+}
+
+/* Styling Menu Navigasi Tab */
+.btn-tab {
+    padding: 10px 25px;
+    border-radius: 50px; 
+    border: 2px solid var(--primary-green);
+    background-color: var(--white);
+    color: var(--dark-green);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-tab.active {
+    background: linear-gradient(135deg, var(--primary-green), var(--dark-green)) !important;
+    color: var(--white) !important;
+    border-color: transparent;
+}
+
+/* Penyesuaian tabel di dalam edukasi */
+.table th {
+    border: none;
+    font-weight: 600;
+}
+
+section h4 {
+    border-bottom: 2px solid var(--primary-green);
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+/* FOOTER STYLING (Final) */
+footer {
+    background: none !important;
+    z-index: 1; 
+    position: relative;
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+    width: 100%;
+}
+
+footer .text-white {
+    color: white !important;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.footer-logo {
+    max-width: 70px; /* Ukuran Logo */
+    height: auto;
+    opacity: 1; /* Diubah menjadi 1 agar logo terlihat lebih jelas */
+    /* Properti background, border-radius, dan padding DIHAPUS */
+}
+
+/* Menjaga header tabel tetap di atas saat di-scroll */
+.table-responsive .sticky-top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #totalOutput {
+        font-size: 2.5rem;
+    }
+    h1 {
+        font-size: 2.5rem !important;
+    }
+    .lead {
+        font-size: 1rem !important;
+    }
+}
+/* Card Transparan khusus untuk Poster */
+.bg-transparent-card {
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    border: none !important;
+}
+
+/* POSTER STYLING */
+.poster-style {
+    max-width: 100%; 
+    height: auto;
+    border: 5px solid var(--primary-green); /* Border hijau untuk penekanan */
+    border-radius: 15px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4); /* Shadow lebih kuat */
+}
+/* Tambahan untuk scrollable table Glosarium */
+.table-success.sticky-top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}

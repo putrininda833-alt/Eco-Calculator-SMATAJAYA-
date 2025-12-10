@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Calculator | Hitung Jejak Karbon </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<div class="container-fluid d-flex flex-column justify-content-center align-items-center min-vh-100 position-relative z-index-1 p-3">
+    
+    <header class="text-center mb-5 fade-in-up">
+        <h1 class="fw-bold text-success display-4">Eco-Calculator 🌱</h1>
+        <p class="text-white lead shadow-text">Hitung emisi CO2 harianmu dan temukan solusi hijau.
+            Karya Hebat Taruna SMATAJAYA
+        </p>
+    </header>
+
+    <ul class="nav nav-pills justify-content-center mb-5" id="pills-tab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active btn-tab" id="calc-tab" data-bs-toggle="pill" data-bs-target="#pills-calc" type="button" role="tab" aria-controls="pills-calc">Kalkulator</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link btn-tab" id="edu-tab" data-bs-toggle="pill" data-bs-target="#education" type="button" role="tab" aria-controls="education">Mengenal Jejak Karbon</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link btn-tab" id="news-tab" data-bs-toggle="pill" data-bs-target="#news" type="button" role="tab" aria-controls="news">Berita Emisi Karbon</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link btn-tab" id="glossary-tab" data-bs-toggle="pill" data-bs-target="#glossary" type="button" role="tab" aria-controls="glossary">Glosarium</button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="pills-tabContent">
+        
+        <div class="tab-pane fade show active" id="pills-calc" role="tabpanel" aria-labelledby="calc-tab">
+            
+            <div class="row g-4 justify-content-center w-100">
+                
+                <div class="col-md-5">
+                    <div class="card p-4">
+                        <h5 class="mb-4 fw-bold">Data Penggunaan</h5>
+                        <div class="mb-3">
+                            <label class="form-label">Listrik (kWh / Bulan)</label>
+                            <input type="number" id="inputListrik" class="form-control" placeholder="Contoh: 150">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Bensin (Liter / Bulan)</label>
+                            <input type="number" id="inputBensin" class="form-control" placeholder="Contoh: 30">
+                        </div>
+                        <button onclick="hitungKarbon()" class="btn btn-green w-100 fw-bold">Hitung Jejak Karbon</button>
+                    </div>
+                </div>
+
+                <div class="col-md-5">
+                    <div class="card p-4 text-center h-100">
+                        <h5 class="fw-bold">Hasil Perhitungan</h5>
+                        <h2 id="totalOutput" class="text-success mt-3">0 <small class="fs-6">kg CO2/bln</small></h2>
+                        
+                        <div id="chartContainer">
+                            <canvas id="myChart"></canvas>
+                        </div>
+
+                        <div id="solusiArea" class="mt-3 p-3 bg-light rounded d-none">
+                            <p class="small text-muted mb-0"><strong>Tips Hijau:</strong></p>
+                            <p id="tipsTeks" class="small"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 justify-content-center w-100 mt-4">
+                 
+                <div class="col-md-5">
+                    <div class="card p-4 border-success shadow-sm h-100">
+                        <h6 class="fw-bold text-success mb-3">Langkah Pengurangan Emisi</h6>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="15" id="checkSurya" onchange="hitungAksiNyata(this)">
+                            <label class="form-check-label small" for="checkSurya">Gunakan Panel Surya (-15kg CO2)</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="5" id="checkSepeda" onchange="hitungAksiNyata(this)">
+                            <label class="form-check-label small" for="checkSepeda">Bersepeda ke Sekolah (-5kg CO2)</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="15" id="checkSurya" onchange="hitungAksiNyata(this)">
+                            <label class="form-check-label small" for="checkSurya">Mengganti 5 Lampu Pijar dengan LED (-180kg CO2)</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="5" id="checkSepeda" onchange="hitungAksiNyata(this)">
+                            <label class="form-check-label small" for="checkSepeda">Tanam Satu Pohon (-10kg CO2)</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="5" id="checkSepeda" onchange="hitungAksiNyata(this)">
+                            <label class="form-check-label small" for="checkSepeda">Mengurangi Sampah Makanan (-270kg CO2)</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="15" id="checkSurya" onchange="hitungAksiNyata(this)">
+                            <label class="form-check-label small" for="checkSurya">Tidak Menggunakan Mobil Pribadi Seminggu Sekali (-160kg CO2)</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="5" id="checkSepeda" onchange="hitungAksiNyata(this)">
+                            <label class="form-check-label small" for="checkSepeda">Mengurangi Konsumsi Daging Merah (Beralih ke Ayam/Sayuran)(-200kg CO2)</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="5" id="checkSepeda" onchange="hitungAksiNyata(this)">
+                            <label class="form-check-label small" for="checkSepeda">mematikan semua komputer saat tidak digunakan(-75kg CO2)</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="15" id="checkSurya" onchange="hitungAksiNyata(this)">
+                            <label class="form-check-label small" for="checkSurya">Mendaur Ulang Semua Sampah di Rumah (-100kg CO2)</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="5" id="checkSepeda" onchange="hitungAksiNyata(this)">
+                            <label class="form-check-label small" for="checkSepeda">Kurangi Penggunaan Air Panas (Mandi/Cuci)(-150kg CO2)</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="5" id="checkSepeda" onchange="hitungAksiNyata(this)">
+                            <label class="form-check-label small" for="checkSepeda">Keringkan Pakaian di Udara Terbuka (Hindari Mesin Pengering)(-320kg CO2)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-5">
+                    <div class="card p-0 shadow-lg border-0 h-100 d-flex align-items-center justify-content-center bg-transparent-card">
+                         <img src="images/poster.jpg" alt="Poster Save Earth" class="img-fluid rounded poster-style">
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="tab-pane fade" id="education" role="tabpanel" aria-labelledby="edu-tab">
+            <div class="row justify-content-center">
+                <div class="col-md-10 col-lg-8">
+                    <div class="card p-4 shadow-sm border-0">
+                        <h2 class="fw-bold text-success mb-4">Mengenal Jejak Karbon</h2>
+                        
+                        <section class="mb-5">
+                            <h4 class="fw-bold">Apa Itu Jejak Karbon?</h4>
+                            <p class="text-muted">Jejak karbon adalah total emisi gas rumah kaca (terutama karbon dioksida) yang dihasilkan oleh aktivitas manusia. Setiap kali kita menyalakan lampu atau berkendara, kita meninggalkan "jejak" di atmosfer.</p>
+                        </section>
+
+                        <section class="mb-5">
+                            <h4 class="fw-bold">Komponen Utama</h4>
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <div class="p-3 border rounded bg-light">
+                                        <h6 class="fw-bold text-success">Emisi Langsung (Primer)</h6>
+                                        <p class="small mb-0">Emisi dari pembakaran bahan bakar fosil yang kita kendalikan sendiri (bensin kendaraan, LPG memasak).</p>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="p-3 border rounded bg-light">
+                                        <h6 class="fw-bold text-success">Emisi Tidak Langsung</h6>
+                                        <p class="small mb-0">Emisi dari penggunaan listrik yang dihasilkan oleh pembangkit listrik batu bara (PLN).</p>
+                                </div>
+                                </div>
+                            </div>
+                        </section>
+                        
+                        <section>
+                            <h4 class="fw-bold">Aktivitas Penghasil Karbon</h4>
+                            <div class="table-responsive mt-3">
+                                <table class="table align-middle">
+                                    <thead class="table-success">
+                                        <tr>
+                                            <th>Aktivitas</th>
+                                            <th>Penyebab Utama</th>
+                                            <th>Skala Emisi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Transportasi</strong></td>
+                                            <td>Pembakaran BBM (Bensin/Diesel)</td>
+                                            <td><span class="badge bg-danger">Tinggi</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Listrik Rumah</strong></td>
+                                            <td>Pembangkit listrik tenaga uap</td>
+                                            <td><span class="badge bg-warning text-dark">Sedang</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Konsumsi Makanan</strong></td>
+                                            <td>Proses industri & limbah pangan</td>
+                                            <td><span class="badge bg-info text-dark">Rendah</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="news" role="tabpanel" aria-labelledby="news-tab">
+            <div class="row justify-content-center">
+                <div class="col-md-10 col-lg-8">
+                    <div class="card p-4 shadow-sm border-0">
+                        <h2 class="fw-bold text-success mb-4">Berita Terbaru Seputar Emisi Karbon</h2>
+                        <p class="text-muted small">Kumpulan artikel dan berita yang berkaitan dengan jejak karbon dan lingkungan.</p>
+                        <div class="table-responsive">
+                            <table class="table table-hover table-striped align-middle">
+                                <thead>
+                                    <tr class="table-success">
+                                        <th>No.</th>
+                                        <th>Judul Berita (Contoh)</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Inovasi Teknologi Hijau</td>
+                                        <td><a href="https://share.google/EwOIF15MQlIRZ6F6O" target="_blank" class="btn btn-sm btn-outline-success">Lihat Sumber</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Kebijakan Pemerintah Tentang Karbon</td>
+                                        <td><a href="https://share.google/7cZYhqmZwgdWmfZHg" target="_blank" class="btn btn-sm btn-outline-success">Lihat Sumber</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Dampak Krisis Iklim di Indonesia</td>
+                                        <td><a href="https://share.google/gIppyMoXe69q7Ai9k" target="_blank" class="btn btn-sm btn-outline-success">Lihat Sumber</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>Peran Komunitas dalam Pengurangan Emisi</td>
+                                        <td><a href="https://share.google/E95F7mvfdDlO6PbGF" target="_blank" class="btn btn-sm btn-outline-success">Lihat Sumber</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>Laporan Jejak Karbon Global</td>
+                                        <td><a href="https://share.google/Jk0yrhA7FiPYYzcpA" target="_blank" class="btn btn-sm btn-outline-success">Lihat Sumber</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td>Tips Hidup Minim Karbon</td>
+                                        <td><a href="https://share.google/gslyldUPBNLfaMosD" target="_blank" class="btn btn-sm btn-outline-success">Lihat Sumber</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td>Energi Terbarukan dan Masa Depan</td>
+                                        <td><a href="https://share.google/eRlcNOITO7Wb4Fi1X" target="_blank" class="btn btn-sm btn-outline-success">Lihat Sumber</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td>Emisi Industri dan Lingkungan</td>
+                                        <td><a href="https://share.google/xtb90ok6nPL3MFoKX" target="_blank" class="btn btn-sm btn-outline-success">Lihat Sumber</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>9</td>
+                                        <td>Tren Kendaraan Listrik</td>
+                                        <td><a href="https://share.google/28v6AwJtNlYOUAqzh" target="_blank" class="btn btn-sm btn-outline-success">Lihat Sumber</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>10</td>
+                                        <td>Pengelolaan Sampah dan Emisi</td>
+                                        <td><a href="https://share.google/HkkQystwstOHJzKTk" target="_blank" class="btn btn-sm btn-outline-success">Lihat Sumber</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-pane fade" id="glossary" role="tabpanel" aria-labelledby="glossary-tab">
+            <div class="row justify-content-center">
+                <div class="col-md-10 col-lg-8">
+                    <div class="card p-4 shadow-sm border-0">
+                        <h2 class="fw-bold text-success mb-4">Glosarium Emisi Kota di Jawa Timur (38 Daerah)</h2>
+                        <p class="small text-muted">Estimasi emisi karbon (Ton CO2e per kapita/tahun) di 38 Kota/Kabupaten Jawa Timur. Data ini bersifat estimasi untuk tujuan edukasi.</p>
+                        
+                        <div class="table-responsive mt-3" style="max-height: 500px; overflow-y: auto;">
+                            <table class="table table-striped table-bordered align-middle">
+                                <thead class="table-success sticky-top" style="top: 0;">
+                                    <tr>
+                                        <th>No.</th>
+                                        <th>Kota/Kabupaten</th>
+                                        <th>Emisi Karbon (Ton CO2e/Tahun)</th>
+                                        <th>Kategori</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td colspan="4" class="table-secondary fw-bold text-center">9 KOTA ADMINISTRATIF</td></tr>
+                                    <tr><td>1</td><td>Kota Surabaya</td><td>4.8 - 5.5</td><td><span class="badge bg-danger">Gawat</span></td></tr>
+                                    <tr><td>2</td><td>Kota Malang</td><td>3.5 - 4.5</td><td><span class="badge bg-warning text-dark">Sedang</span></td></tr>
+                                    <tr><td>3</td><td>Kota Kediri</td><td>3.0 - 4.0</td><td><span class="badge bg-warning text-dark">Sedang</span></td></tr>
+                                    <tr><td>4</td><td>Kota Madiun</td><td>2.5 - 3.5</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td>5</td><td>Kota Blitar</td><td>2.0 - 3.0</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td>6</td><td>Kota Mojokerto</td><td>3.0 - 4.0</td><td><span class="badge bg-warning text-dark">Sedang</span></td></tr>
+                                    <tr><td>7</td><td>Kota Pasuruan</td><td>3.5 - 4.5</td><td><span class="badge bg-warning text-dark">Sedang</span></td></tr>
+                                    <tr><td>8</td><td>Kota Probolinggo</td><td>3.0 - 4.0</td><td><span class="badge bg-warning text-dark">Sedang</span></td></tr>
+                                    <tr><td>9</td><td>Kota Batu</td><td>1.5 - 2.5</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td colspan="4" class="table-secondary fw-bold text-center">29 KABUPATEN</td></tr>
+                                    <tr><td>10</td><td>Kab. Sidoarjo</td><td>5.5 - 6.5</td><td><span class="badge bg-danger">Gawat</span></td></tr>
+                                    <tr><td>11</td><td>Kab. Gresik</td><td>5.0 - 6.0</td><td><span class="badge bg-danger">Gawat</span></td></tr>
+                                    <tr><td>12</td><td>Kab. Pasuruan</td><td>4.5 - 5.5</td><td><span class="badge bg-warning text-dark">Sedang</span></td></tr>
+                                    <tr><td>13</td><td>Kab. Mojokerto</td><td>4.0 - 5.0</td><td><span class="badge bg-warning text-dark">Sedang</span></td></tr>
+                                    <tr><td>14</td><td>Kab. Lamongan</td><td>3.5 - 4.5</td><td><span class="badge bg-warning text-dark">Sedang</span></td></tr>
+                                    <tr><td>15</td><td>Kab. Jombang</td><td>3.0 - 4.0</td><td><span class="badge bg-warning text-dark">Sedang</span></td></tr>
+                                    <tr><td>16</td><td>Kab. Tuban</td><td>4.0 - 5.0</td><td><span class="badge bg-warning text-dark">Sedang</span></td></tr>
+                                    <tr><td>17</td><td>Kab. Kediri</td><td>3.0 - 4.0</td><td><span class="badge bg-warning text-dark">Sedang</span></td></tr>
+                                    <tr><td>18</td><td>Kab. Blitar</td><td>2.5 - 3.5</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td>19</td><td>Kab. Tulungagung</td><td>2.0 - 3.0</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td>20</td><td>Kab. Trenggalek</td><td>1.8 - 2.8</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td>21</td><td>Kab. Nganjuk</td><td>2.5 - 3.5</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td>22</td><td>Kab. Madiun</td><td>2.0 - 3.0</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td>23</td><td>Kab. Ngawi</td><td>1.5 - 2.5</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td>24</td><td>Kab. Magetan</td><td>1.5 - 2.5</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td>25</td><td>Kab. Ponorogo</td><td>2.0 - 3.0</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td>26</td><td>Kab. Pacitan</td><td>1.0 - 2.0</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td>27</td><td>Kab. Banyuwangi</td><td>2.5 - 3.5</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td>28</td><td>Kab. Jember</td><td>3.0 - 4.0</td><td><span class="badge bg-warning text-dark">Sedang</span></td></tr>
+                                    <tr><td>29</td><td>Kab. Lumajang</td><td>2.0 - 3.0</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td>30</td><td>Kab. Bondowoso</td><td>1.5 - 2.5</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td>31</td><td>Kab. Situbondo</td><td>2.0 - 3.0</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td>32</td><td>Kab. Probolinggo</td><td>3.5 - 4.5</td><td><span class="badge bg-warning text-dark">Sedang</span></td></tr>
+                                    <tr><td>33</td><td>Kab. Sumenep</td><td>2.0 - 3.0</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td>34</td><td>Kab. Pamekasan</td><td>2.5 - 3.5</td><td><span class="badge bg-success">Aman</span></td></tr>
+                                    <tr><td>35</td><td>Kab. Sampang</td><td>3.0 - 4.0</td><td><span class="badge bg-warning text-dark">Sedang</span></td></tr>
+                                    <tr><td>36</td><td>Kab. Bangkalan</td><td>3.5 - 4.5</td><td><span class="badge bg-warning text-dark">Sedang</span></td></tr>
+                                    <tr><td>37</td><td>Kab. Malang</td><td>4.0 - 5.0</td><td><span class="badge bg-warning text-dark">Sedang</span></td></tr>
+                                    <tr><td>38</td><td>Kab. Bojonegoro</td><td>3.0 - 4.0</td><td><span class="badge bg-warning text-dark">Sedang</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<footer class="text-center py-4 bg-transparent border-top border-white border-opacity-25 mt-5">
+    <div class="container">
+        <h1 class="fw-bold text-success display-4">KOKURIKULER 
+            SMAN 5 TARUNA BRAWIJAYA</h1>
+            Made By Berlyana-Dziffani-Girindra-Narayana-Syakira
+        </p>
+    </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script> 
+<script src="script.js"></script> 
+<script>
+    // Inisialisasi Particles.js (tetap ada)
+    particlesJS('particles-js', {
+        "particles": {
+            "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+            "color": { "value": "#ffffff" },
+            "shape": { "type": "circle" },
+            "opacity": { "value": 0.5, "random": false },
+            "size": { "value": 3, "random": true },
+            "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.4, "width": 1 },
+            "move": { "enable": true, "speed": 6, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false },
+        },
+        "interactivity": {
+            "detect_on": "canvas",
+            "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+            "modes": { "grab": { "distance": 140, "line_linked": { "opacity": 1 } }, "bubble": { "distance": 400, "size": 40, "duration": 2, "opacity": 8, "speed": 3 }, "repulse": { "distance": 200, "duration": 0.4 }, "push": { "particles_nb": 4 }, "remove": { "particles_nb": 2 } }
+        },
+        "retina_detect": true
+    });
+</script>
+
+</body>
+</html>
